@@ -42,11 +42,32 @@ var config = {
         }
     },
 };
-
+//Defines DriftR As Phaser Game
 var DriftR = new Phaser.Game(config);
 ```
-
-
+### The First Scene Loaded Is The Loading Scene, This Is Where We Load All Of Our Assets
+```javascript
+//Loads Image
+this.load.image('infoPopUp', 'assets/images/Garage/InfoPopUp.png');
+//Loads Tilemap
+this.load.tilemapTiledJSON('tileMap1', 'assets/tilesets/map1.json');
+//Loads Sprite Sheet
+this.load.spritesheet('backButton', 'assets/images/UI/BackButton.png', { frameWidth: 164, frameHeight: 80 });
+```
+### After All Assets Are Loaded It Starts Menu Screen
+```javascript
+//Starts Menu Scene
+this.scene.start('menu')
+this.scene.stop();
+```
+### Menu Scene Contains Buttons Which Start Other Scenes
+```javascript
+//Gets Input For Start Button And Starts "mapSelect" Screen
+startButton.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => {
+    this.scene.start('mapSelect')
+    this.scene.stop();
+})
+```
 
 
 
